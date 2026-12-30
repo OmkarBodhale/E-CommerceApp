@@ -4,7 +4,7 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <RootNamespace>E_CommerceApp</RootNamespace>
+    <RootNamespace>E_CommerceApp.AuthService</RootNamespace>
     <UserSecretsId>2f3750f2-b996-4d7d-a468-7ae9a7c8b41c</UserSecretsId>
     <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
     <DockerfileContext>.</DockerfileContext>
