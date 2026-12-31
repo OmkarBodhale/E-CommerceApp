@@ -11,9 +11,9 @@ namespace E_CommerceApp.Controllers
     public class AuthController(IAuth auth) : ControllerBase
     {
         [HttpPost("Login")]
-        public ResponsePayLoad LoginUser([FromBody] UserDto userDto)
+        public async Task<ResponsePayLoad> LoginUser([FromBody] UserDto userDto)
         {
-            var result = auth.LoginUser(userDto);
+            var result = await auth.LoginUser(userDto);
             if (result.Item1 == 1)
             {
                 return new ResponsePayLoad
@@ -32,9 +32,9 @@ namespace E_CommerceApp.Controllers
             }
         }
         [HttpPost("CreateUser")]
-        public ResponsePayLoad CreateUser([FromBody] UserDto userDto)
+        public async Task<ResponsePayLoad> CreateUser([FromBody] UserDto userDto)
         {
-            var result = auth.CreateUser(userDto);
+            var result = await auth.CreateUser(userDto);
             if (result.Item1 == 1)
             {
                 return new ResponsePayLoad

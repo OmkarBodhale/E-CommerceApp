@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="../E-Commerce.ProductService/E-Commerce.ProductService.csproj" />
   <Project Path="E-CommerceApp.AuthService.csproj" />
 </Solution>

@@ -9,7 +9,7 @@ namespace E_CommerceApp.BAL
 {
     public class AuthOperation(E_CommereDBContext e_CommereDBContext, IConfiguration configuration) : IAuth
     {
-        public string GenerateToken(string username, string password)
+        public async Task<string> GenerateToken(string username, string password)
         {
 
             var jwtSection = configuration.GetSection("Jwt");
@@ -44,7 +44,7 @@ namespace E_CommerceApp.BAL
             var tokenHandler = new JsonWebTokenHandler();
             return tokenHandler.CreateToken(tokenDescriptor);
         }
-        public Tuple<int, string> LoginUser(UserDto userDto)
+        public async Task<Tuple<int, string>> LoginUser(UserDto userDto)
         {
             try
             {
@@ -60,7 +60,7 @@ namespace E_CommerceApp.BAL
                 }
                 else
                 {
-                    var token = GenerateToken(userDto.Email, userDto.Password);
+                    var token = await GenerateToken(userDto.Email, userDto.Password);
                     return new Tuple<int, string>(1, token);
                 }
             }
@@ -69,7 +69,7 @@ namespace E_CommerceApp.BAL
                 return new Tuple<int, string>(0, ex.Message);
             }
         }
-        public Tuple<int, string> CreateUser(UserDto userDto)
+        public async Task<Tuple<int, string>> CreateUser(UserDto userDto)
         {
             try
             {
@@ -87,7 +87,7 @@ namespace E_CommerceApp.BAL
                         Name = userDto.Name
                     };
                     e_CommereDBContext.Users.Add(newUser);
-                    e_CommereDBContext.SaveChanges();
+                    await e_CommereDBContext.SaveChangesAsync();
                     return new Tuple<int, string>(1, "User Created Successfully");
                 }
             }
