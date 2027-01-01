@@ -1,0 +1,62 @@
+services:
+  authservice:
+    image: ecommerce-authservice
+    build:
+      context: ./E-CommerceApp.AuthService
+      dockerfile: Dockerfile
+    container_name: authservice
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_HTTP_PORTS=8080
+      # Uncomment if using HTTPS inside the container:
+      # - ASPNETCORE_HTTPS_PORTS=8081
+    ports:
+      - "5001:8080"   # Access AuthService at http://localhost:5001
+      # - "5002:8081" # HTTPS (optional)
+    networks:
+      - ecommerce-network
+    restart: unless-stopped
+
+  orderservice:
+    image: ecommerce-orderservice
+    build:
+      context: ./E-Commerce.OrderService
+      dockerfile: Dockerfile
+    container_name: orderservice
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_HTTP_PORTS=8080
+      # Example service-to-service URL inside Docker:
+      # - AuthService__BaseUrl=http://authservice:8080
+    ports:
+      - "5003:8080"   # Access OrderService at http://localhost:5003
+      # - "5004:8081" # HTTPS (optional)
+    depends_on:
+      - authservice
+    networks:
+      - ecommerce-network
+    restart: unless-stopped
+	
+  productservice:
+    image: ecommerce-productservice
+    build:
+      context: ./E-Commerce.ProductService
+      dockerfile: Dockerfile
+    container_name: productservice
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_HTTP_PORTS=8080
+      # Example service-to-service URL inside Docker:
+      # - AuthService__BaseUrl=http://authservice:8080
+    ports:
+      - "5003:8080"   # Access OrderService at http://localhost:5003
+      # - "5004:8081" # HTTPS (optional)
+    depends_on:
+      - authservice
+    networks:
+      - ecommerce-network
+    restart: unless-stopped
+
+networks:
+  ecommerce-network:
+    driver: bridge

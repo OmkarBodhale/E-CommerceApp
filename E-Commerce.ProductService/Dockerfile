@@ -12,19 +12,19 @@ EXPOSE 8081
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 ARG BUILD_CONFIGURATION=Release
 WORKDIR /src
-COPY ["E-CommerceApp.csproj","."]
-RUN dotnet restore "./E-CommerceApp.csproj"
+COPY ["E-Commerce.ProductService.csproj","."]
+RUN dotnet restore "./E-Commerce.ProductService.csproj"
 COPY . .
 WORKDIR "/src/."
-RUN dotnet build "./E-CommerceApp.csproj" -c $BUILD_CONFIGURATION -o /app/build
+RUN dotnet build "./E-Commerce.ProductService.csproj" -c $BUILD_CONFIGURATION -o /app/build
 
 # This stage is used to publish the service project to be copied to the final stage
 FROM build AS publish
 ARG BUILD_CONFIGURATION=Release
-RUN dotnet publish "./E-CommerceApp.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false
+RUN dotnet publish "./E-Commerce.ProductService.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false
 
 # This stage is used in production or when running from VS in regular mode (Default when not using the Debug configuration)
 FROM base AS final
 WORKDIR /app
 COPY --from=publish /app/publish .
-ENTRYPOINT ["dotnet", "E-CommerceApp.dll"]
+ENTRYPOINT ["dotnet", "E-Commerce.ProductService.dll"]
